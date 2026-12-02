@@ -74,32 +74,40 @@ function Menu() {
   return (
     <main className="menu">
       <h2>Our menu</h2>
-      <Pizza
-        name="Pizza Spninaci"
-        ingredients="Tomato"
-        photoName="pizzas/spinaci.jpg"
-        price={10}
-      ></Pizza>
-      <Pizza
-        name="Pizza Funghi"
-        ingredients="Tomato, mushrooms"
-        photoName="pizzas/funghi.jpg"
-        price="15"
-      ></Pizza>
+
+      {pizzaData.length > 0 && (
+        <>
+          <p>just something</p>
+          <ul className="pizzas">
+            {pizzaData.map((x) => (
+              <Pizza
+                key={x.name}
+                name={x.name}
+                ingredients={x.ingredients}
+                photoName={x.photoName}
+                price={x.price}
+                soldOut={x.soldOut}
+              ></Pizza>
+            ))}
+          </ul>
+        </>
+      )}
     </main>
   );
 }
 
 function Pizza(props) {
+  //if (props.soldOut) return null;
+
   return (
-    <div className="pizza">
+    <li className={"pizza" + (props.soldOut ? " sold-out" : "")}>
       <img src={props.photoName} alt={props.name}></img>
       <div>
         <h3>{props.name}</h3>
         <p>{props.ingredients}</p>
-        <span>{props.price}</span>
+        <span>{props.soldOut ? "Sold out" : props.price}</span>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -111,16 +119,28 @@ function Footer() {
   const isOpen = hour >= openHour && hour <= closeHour;
   console.log(isOpen);
 
-  /*if (hour >= openHour && hour <= closeHour) {
-    alert("we're currently open!");
-  } else {
-    alert("Sorry, we're close");
-  }*/
-
   return (
     <footer className="footer">
-      {new Date().toLocaleTimeString()}. We're currently open
+      {isOpen ? (
+        <Order closeHour={closeHour}></Order>
+      ) : (
+        <div className="order">
+          <p>
+            We're happy to welcome you between {openHour}:00 and {closeHour}:00
+          </p>
+          <button className="btn">Order</button>
+        </div>
+      )}
     </footer>
+  );
+}
+
+function Order({ closeHour }) {
+  return (
+    <div className="order">
+      <p>We're open until {closeHour}:00. Come visit us or order online</p>
+      <button className="btn">Order</button>
+    </div>
   );
 }
 
